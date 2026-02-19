@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <div>
+            <h1><%= title %></h1>
+            <p class="subtitle"><a href="/">← Home</a></p>
+          </div>
+          <span class="badge"><%= books?.length ?? 0 %> books</span>
+        </div>
+
+        <form class="form" action="/books" method="POST">
+          <input type="text" name="bookName" placeholder="New book name..." required />
+          <button type="submit">Add</button>
+        </form>
+
+        <hr />
+
+        <% if (!books || books.length === 0) { %>
+          <p class="empty">No books found.</p>
+        <% } else { %>
+          <ul class="list">
+            <% books.forEach(b => { %>
+              <li class="item">
+                <strong><%= b.bookNo %>. <%= b.bookName %></strong>
+                <span>#<%= b.bookNo %></span>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    </div>
+  </body>
+</html>

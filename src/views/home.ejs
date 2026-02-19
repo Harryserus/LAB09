@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bookstore</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <div>
+            <h1>Bookstore</h1>
+            <p class="subtitle">Search books by name</p>
+          </div>
+          <span class="badge">Lab 9 MVC</span>
+        </div>
+
+        <form class="form" action="/books/search" method="GET">
+          <input type="text" name="name" placeholder="e.g. Wind, Thrones..." />
+          <button type="submit">Search</button>
+        </form>
+
+        <p class="subtitle">
+          <a href="/books">View all books →</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
